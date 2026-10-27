@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { WEAPONS, preloadWeaponImages } from '../objects/WeaponCursor';
 import type { GameSetupData, ProblemData, WeaponType } from '../definations/type';
+import { RoundedButton } from '../components/RoundedButton';
 
 const DEFAULT_ICON = '😡';
 const IMAGE_SIZE = 256;
@@ -62,7 +63,7 @@ export class SetupScene extends Phaser.Scene {
     private previewContainer!: Phaser.GameObjects.Container;
     private hoverOverlay!: Phaser.GameObjects.Arc;
     private hoverText!: Phaser.GameObjects.Text;
-    private resetDefaultBtn!: Phaser.GameObjects.Text;
+    private resetDefaultBtn!: RoundedButton;
 
     private weaponCards = new Map<WeaponType, Phaser.GameObjects.Rectangle>();
     private input_!: HTMLInputElement;
@@ -74,7 +75,7 @@ export class SetupScene extends Phaser.Scene {
     private listViewportY = 0;
     private listViewportH = 0;
     private emptyListNotice!: Phaser.GameObjects.Text;
-    private addBtn!: Phaser.GameObjects.Text;
+    private addBtn!: RoundedButton;
 
     // Chiều rộng khung giao diện chuẩn
     private contentWidth = 0;
@@ -184,17 +185,25 @@ export class SetupScene extends Phaser.Scene {
         });
 
         // Nút reset mặc định
-        this.resetDefaultBtn = this.add
-            .text(px, py + this.previewSize / 2 + 14, '↩ Dùng lại icon mặc định', {
-                fontSize: '12px',
-                color: '#ffffff',
-                backgroundColor: 'rgba(0, 0, 0, 0.3)',
-                padding: { x: 10, y: 4 },
-                fontFamily: 'Segoe UI, sans-serif',
-            })
-            .setOrigin(0.5)
-            .setAlpha(0.4)
-            .setInteractive({ useHandCursor: true });
+        this.resetDefaultBtn = new RoundedButton(this, {
+            x: px,
+            y: py + this.previewSize / 2 + 18,
+            width: 160,
+            height: 26,
+            radius: 13, // Bo tròn dạng viên thuốc (pill)
+            text: '↩ Dùng lại icon mặc định',
+            fontSize: 12,
+            bgColor: 0x000000,
+            bgAlpha: 0.35,
+            onClick: () => {
+                if (this.pendingCanvas) {
+                    this.setPendingImage(null);
+                }
+            },
+        });
+        // .setOrigin(0.5)
+        // .setAlpha(0.4)
+        // .setInteractive({ useHandCursor: true });
 
         this.resetDefaultBtn.on('pointerdown', () => {
             if (this.pendingCanvas) {
@@ -202,40 +211,52 @@ export class SetupScene extends Phaser.Scene {
             }
         });
 
-        // ---------- 2 & 3. Input & Mức khó chịu ----------
+        // ---------- 2, 3 & 4. Form Nhập vấn đề (Layout chuẩn khoảng cách) ----------
+        const fieldHeight = 40;
         const fieldStyle =
-            `width:${this.contentWidth}px;height:40px;font-size:15px;` +
+            `width:${this.contentWidth}px;height:${fieldHeight}px;font-size:15px;` +
             'padding:0 14px;border-radius:8px;border:1px solid #cfd8dc;box-sizing:border-box;' +
             'background:#ffffff;color:#212121;outline:none;font-family:Segoe UI, sans-serif;';
 
-        const dom = this.add.dom(W / 2, H * 0.265, 'input', fieldStyle);
+        // Điểm neo bắt đầu form
+        const formStartY = Math.round(H * 0.25);
+        const gapField = 12; // Khoảng cách giữa Input và Select (12px)
+        const gapButton = 16; // Khoảng cách từ Select đến Nút Thêm (16px)
+
+        // 1. Ô Nhập vấn đề
+        const inputY = formStartY;
+        const dom = this.add.dom(W / 2, inputY, 'input', fieldStyle);
         this.input_ = dom.node as HTMLInputElement;
         this.input_.placeholder = 'Nhập vấn đề (stress, deadline, sếp...)';
         this.input_.maxLength = 30;
 
-        this.add
-            .text(W / 2 - this.contentWidth / 2, H * 0.308, 'Mức độ khó chịu:', {
-                fontSize: '13px',
-                color: '#e0e6ed',
-                fontFamily: 'Segoe UI, sans-serif',
-            })
-            .setOrigin(0, 0.5);
-
-        const selectDom = this.add.dom(W / 2, H * 0.345, 'select', fieldStyle + 'cursor:pointer;');
+        // 2. Select Mức khó chịu
+        const selectY = inputY + fieldHeight + gapField;
+        const selectDom = this.add.dom(W / 2, selectY, 'select', fieldStyle + 'cursor:pointer;');
         this.levelSelect = selectDom.node as HTMLSelectElement;
         LEVELS.forEach((l) => this.levelSelect.add(new Option(l.label, String(l.value))));
         this.levelSelect.selectedIndex = DEFAULT_LEVEL_INDEX;
 
-        // ---------- 4. Thêm vấn đề ----------
-        this.addBtn = this.makeButton(W / 2, H * 0.405, '+ Thêm vấn đề', () => this.addProblem(), {
-            bg: '#2980b9',
-            fontSize: 15,
-            fixedWidth: Math.min(this.contentWidth, 260),
+        // 3. Nút Thêm vấn đề
+        const addBtnY = selectY + fieldHeight + gapButton;
+        this.addBtn = new RoundedButton(this, {
+            x: W / 2,
+            y: addBtnY,
+            width: Math.min(this.contentWidth, 260),
+            height: 40,
+            radius: 8,
+            text: '+ Thêm vấn đề',
+            bgColor: 0x2980b9,
+            onClick: () => this.addProblem(),
         });
 
         // ---------- Vùng cuộn danh sách (Scroll Viewport) ----------
-        this.listViewportY = H * 0.45;
-        this.listViewportH = H * 0.21;
+        // Bắt đầu ngay dưới nút Thêm 20px
+        this.listViewportY = addBtnY + 20 + 20; // addBtn.height / 2 + margin (20px)
+
+        // Giới hạn chiều cao danh sách tới phần tiêu đề "Chọn vũ khí" (ở H * 0.69)
+        const weaponTitleY = H * 0.69;
+        this.listViewportH = Math.max(80, weaponTitleY - this.listViewportY - 15);
 
         this.listMaskGraphics = this.make.graphics();
         this.listMaskGraphics.fillRect(0, this.listViewportY, W, this.listViewportH);
@@ -459,15 +480,19 @@ export class SetupScene extends Phaser.Scene {
         if (this.problems.length >= MAX_PROBLEMS) {
             this.addBtn
                 .setText('Đập 10 vấn đề này trước!')
-                .setStyle({ backgroundColor: '#7f8c8d' })
+                .setBackgroundColor(0x7f8c8d)
                 .setAlpha(0.7)
+                .setDisabled(true)
                 .disableInteractive();
         } else {
             this.addBtn
                 .setText('+ Thêm vấn đề')
-                .setStyle({ backgroundColor: '#2980b9' })
+                .setBackgroundColor(0x2980b9)
                 .setAlpha(1)
-                .setInteractive({ useHandCursor: true });
+                .setDisabled(false)
+            // không dùng setInteractive() trực tiếp 
+            // vì RoundedButton kế thừa Container
+            // .setInteractive({ useHandCursor: true });
         }
     }
 

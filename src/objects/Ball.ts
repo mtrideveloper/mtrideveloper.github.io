@@ -65,7 +65,11 @@ export class Ball extends Phaser.GameObjects.Arc {
             this.icon = scene.add.image(x, y, key).setDisplaySize(size, size).setDepth(11);
         } else {
             this.icon = scene.add
-                .text(x, y, problem?.icon ?? '😡', { fontSize: `${Math.round(radius * 1.3)}px` })
+                .text(x, y, problem?.icon ?? '😡', {
+                    fontSize: `${Math.round(radius * 1.2)}px`,
+                    fontFamily: 'Segoe UI Emoji, Apple Color Emoji, sans-serif',
+                    padding: { x: 6, y: 6 }, // Đệm để chống khuyết viền emoji
+                })
                 .setOrigin(0.5)
                 .setDepth(11);
         }

@@ -9,8 +9,10 @@ import {
     type ProblemData,
     type WeaponType,
 } from '../definations/type';
+import { RoundedButton } from '../components/RoundedButton';
 
-const BAR_HEIGHT = 38; // Chiều cao đồng bộ cho cả 2 component
+const BAR_HEIGHT = 38; // Chiều cao đồng bộ cho cả HUD và nút Thoát
+const CORNER_RADIUS = 8; // Bán kính bo góc đồng bộ
 const TOP_MARGIN = 12;
 
 export class GameScene extends Phaser.Scene {
@@ -24,6 +26,10 @@ export class GameScene extends Phaser.Scene {
     private hudContainer!: Phaser.GameObjects.Container;
     private hudTexts = new Map<string, Phaser.GameObjects.Text>();
 
+    // Trạng thái đếm ngược
+    private isCountingDown = true;
+    private countdownTimer?: Phaser.Time.TimerEvent;
+
     constructor() {
         super('GameScene');
     }
@@ -34,6 +40,7 @@ export class GameScene extends Phaser.Scene {
             : [{ id: 'demo', label: 'Demo', icon: '😡', discomfort: 5 }];
         this.weaponType = data?.weapon ?? 'egg';
         this.balls = [];
+        this.isCountingDown = true;
 
         this.rewardCounts.clear();
         REWARD_EMOJIS.forEach((emoji) => {
@@ -71,14 +78,25 @@ export class GameScene extends Phaser.Scene {
             }
         );
 
-        // Khởi tạo thanh phần thưởng và nút Thoát đồng bộ style & height
+        // Khởi tạo thanh phần thưởng và nút Thoát (bo góc đồng bộ)
         this.createEmojiHud(width, height, isMobile);
         this.createExitButton(width);
 
-        this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.gesture.destroy());
+        // Bắt đầu modal đếm ngược 3 giây
+        this.startCountdownModal(width, height);
+
+        this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+            this.gesture.destroy();
+            this.countdownTimer?.destroy();
+        });
     }
 
     update(): void {
+        if (this.isCountingDown) {
+            this.gesture.consumeSliceSegment();
+            return;
+        }
+
         this.gesture.update();
         this.weapon.update();
 
@@ -99,9 +117,87 @@ export class GameScene extends Phaser.Scene {
         }
     }
 
-    // ---------------- Tương tác ----------------
+    //#region Modal đếm ngược
+
+    private startCountdownModal(width: number, height: number): void {
+        const blocker = this.add
+            .rectangle(0, 0, width, height, 0x000000, 0.45)
+            .setOrigin(0, 0)
+            .setDepth(2000)
+            .setInteractive();
+
+        const countText = this.add
+            .text(width / 2, height / 2, '3', {
+                fontSize: '84px',
+                color: '#f1c40f',
+                fontFamily: 'Segoe UI, sans-serif',
+                fontStyle: 'bold',
+                stroke: '#000000',
+                strokeThickness: 8,
+            })
+            .setOrigin(0.5)
+            .setDepth(2001);
+
+        let remaining = 3;
+
+        const animateStep = () => {
+            countText.setScale(0.4);
+            countText.setAlpha(0);
+
+            this.tweens.add({
+                targets: countText,
+                scale: 1.2,
+                alpha: 1,
+                duration: 250,
+                ease: 'Back.easeOut',
+                onComplete: () => {
+                    this.tweens.add({
+                        targets: countText,
+                        scale: 1,
+                        alpha: 0.8,
+                        duration: 600,
+                    });
+                },
+            });
+        };
+
+        animateStep();
+
+        this.countdownTimer = this.time.addEvent({
+            delay: 1000,
+            repeat: 3,
+            callback: () => {
+                remaining--;
+                if (remaining > 0) {
+                    countText.setText(String(remaining));
+                    animateStep();
+                } else if (remaining === 0) {
+                    countText.setText('DZÔ!!');
+                    countText.setColor('#2ecc71');
+                    animateStep();
+                } else {
+                    blocker.destroy();
+                    countText.destroy();
+                    this.isCountingDown = false;
+                    this.launchBallsRandomly();
+                }
+            },
+        });
+    }
+
+    private launchBallsRandomly(): void {
+        this.balls.forEach((ball) => {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Phaser.Math.Between(450, 700);
+            ball.body.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
+        });
+    }
+
+    //#region Tương tác
 
     private handleTap(x: number, y: number): void {
+        if (this.isCountingDown) return;
+
         this.weapon.swing();
         for (const ball of this.balls) {
             const dist = Phaser.Math.Distance.Between(x, y, ball.x, ball.y);
@@ -112,6 +208,8 @@ export class GameScene extends Phaser.Scene {
     }
 
     private handleShake(): void {
+        if (this.isCountingDown) return;
+
         this.cameras.main.shake(250, 0.01);
         for (const ball of this.balls) {
             this.hitBall(ball, () => {
@@ -132,7 +230,7 @@ export class GameScene extends Phaser.Scene {
         this.giveReward(ball.x, ball.y);
     }
 
-    // ---------------- UI HUD & Nút Thoát ----------------
+    //#region UI HUD & Nút Thoát
 
     private createEmojiHud(width: number, height: number, isMobile: boolean): void {
         this.hudTexts.clear();
@@ -146,20 +244,21 @@ export class GameScene extends Phaser.Scene {
             startX = 12;
             startY = height - BAR_HEIGHT - 12;
         } else {
-            totalW = 390; // Độ rộng chuẩn cho 7 emoji trên Desktop
+            totalW = 390;
             startX = 12;
             startY = TOP_MARGIN;
         }
 
-        const bg = this.add
-            .rectangle(0, 0, totalW, BAR_HEIGHT, 0x000000, 0.5)
-            .setOrigin(0, 0)
-            .setStrokeStyle(1, 0xffffff, 0.2);
+        // Nền bo góc đồng bộ CORNER_RADIUS
+        const bg = this.add.graphics();
+        bg.fillStyle(0x000000, 0.5);
+        bg.fillRoundedRect(0, 0, totalW, BAR_HEIGHT, CORNER_RADIUS);
+        bg.lineStyle(1.5, 0xffffff, 0.2);
+        bg.strokeRoundedRect(0, 0, totalW, BAR_HEIGHT, CORNER_RADIUS);
 
         this.hudContainer = this.add.container(startX, startY).setDepth(1001);
         this.hudContainer.add(bg);
 
-        // Chia đều các cột và căn giữa tâm mỗi cột
         const colWidth = totalW / REWARD_EMOJIS.length;
 
         REWARD_EMOJIS.forEach((emoji, index) => {
@@ -169,8 +268,9 @@ export class GameScene extends Phaser.Scene {
                     fontSize: isMobile ? '12px' : '13px',
                     color: '#ffffff',
                     fontFamily: 'Segoe UI Emoji, Apple Color Emoji, sans-serif',
+                    padding: { x: 4, y: 4 }, // Tránh khuyết emoji và số
                 })
-                .setOrigin(0.5, 0.5); // Căn giữa tuyệt đối trong từng cột
+                .setOrigin(0.5, 0.5);
 
             this.hudTexts.set(emoji, textObj);
             this.hudContainer.add(textObj);
@@ -179,33 +279,29 @@ export class GameScene extends Phaser.Scene {
 
     private createExitButton(width: number): void {
         const btnWidth = 84;
-        const btnX = width - btnWidth - 12;
-        const btnY = TOP_MARGIN;
+        // RoundedButton định vị theo tâm container: x = left + width / 2
+        const centerX = width - 12 - btnWidth / 2;
+        const centerY = TOP_MARGIN + BAR_HEIGHT / 2;
 
-        const btnBg = this.add
-            .rectangle(0, 0, btnWidth, BAR_HEIGHT, 0x000000, 0.5)
-            .setOrigin(0, 0)
-            .setStrokeStyle(1, 0xffffff, 0.2)
-            .setInteractive({ useHandCursor: true });
-
-        const btnText = this.add
-            .text(btnWidth / 2, BAR_HEIGHT / 2, '↩️ Thoát', {
-                fontSize: '13px',
-                color: '#ffffff',
-                fontFamily: 'Segoe UI, sans-serif',
-            })
-            .setOrigin(0.5, 0.5);
-
-        btnBg.on('pointerdown', () => this.scene.start('SetupScene'));
-
-        btnBg.on('pointerover', () => {
-            btnBg.setFillStyle(0x2c3e50, 0.8);
-        });
-        btnBg.on('pointerout', () => {
-            btnBg.setFillStyle(0x000000, 0.5);
+        // Tạo nút thoát
+        const exitBtn = new RoundedButton(this, {
+            x: centerX,
+            y: centerY,
+            width: btnWidth,
+            height: BAR_HEIGHT,
+            radius: CORNER_RADIUS,
+            text: '↩ Thoát',
+            fontSize: 13,
+            textColor: '#ffffff',
+            bgColor: 0x000000,
+            bgAlpha: 0.5,
+            borderColor: 0xffffff,
+            borderWidth: 1.5,
+            borderAlpha: 0.2,
+            onClick: () => this.scene.start('SetupScene'),
         });
 
-        this.add.container(btnX, btnY, [btnBg, btnText]).setDepth(1001);
+        exitBtn.setDepth(2002); // Luôn nằm trên blocker modal (depth 2000)
     }
 
     private giveReward(x: number, y: number): void {
@@ -217,6 +313,7 @@ export class GameScene extends Phaser.Scene {
             .text(x, y - 10, emoji, {
                 fontSize: '28px',
                 fontFamily: 'Segoe UI Emoji, Apple Color Emoji, sans-serif',
+                padding: { x: 6, y: 6 },
             })
             .setOrigin(0.5)
             .setDepth(1002);
