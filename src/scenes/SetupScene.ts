@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { WEAPONS, preloadWeaponImages } from '../objects/WeaponCursor';
-import type { GameSetupData, ProblemData, WeaponType } from '../definations/type';
+import { LEVELS, type GameSetupData, type ProblemData, type WeaponType } from '../definations/type';
 import { RoundedButton } from '../components/RoundedButton';
 
 const DEFAULT_ICON = '😡';
@@ -9,13 +9,6 @@ const MAX_FILE_MB = 8;
 const IMG_PREFIX = 'problem-img-';
 const PREVIEW_KEY = 'problem-preview';
 const MAX_PROBLEMS = 10;
-
-const LEVELS = [
-    { value: 3, label: 'Hơi phiền 😒' },
-    { value: 5, label: 'Khó chịu 😠' },
-    { value: 7, label: 'Rất bực 🤬' },
-    { value: 10, label: 'Cay đcđ 😭' },
-];
 const DEFAULT_LEVEL_INDEX = 1;
 
 interface ButtonOptions {
@@ -463,12 +456,20 @@ export class SetupScene extends Phaser.Scene {
             this.textures.addCanvas(imageKey, cloneCanvas(this.pendingCanvas));
         }
 
+        const discomfortValue = Number(this.levelSelect.value);
+        // Lấy icon emoji theo mức độ khó chịu đã chọn trong dropdown
+        const selectedLevel = LEVELS.find((l) => l.value === discomfortValue);
+        const icon = selectedLevel ?
+            (selectedLevel.icon ??
+                selectedLevel.label.split(' ').pop()) :
+            '😠';
+
         this.problems.push({
             id,
             label,
-            icon: DEFAULT_ICON,
+            icon, // 😒, 😠, 🤬, 😭
             imageKey,
-            discomfort: Number(this.levelSelect.value),
+            discomfort: discomfortValue,
         });
 
         this.input_.value = '';

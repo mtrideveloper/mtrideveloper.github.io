@@ -4,6 +4,7 @@ import { Table } from '../objects/Table';
 import { WeaponCursor } from '../objects/WeaponCursor';
 import { GestureController } from '../actions/GestureController';
 import {
+    PROBLEMS_DEFAULT,
     REWARD_EMOJIS,
     type GameSetupData,
     type ProblemData,
@@ -37,7 +38,7 @@ export class GameScene extends Phaser.Scene {
     init(data: GameSetupData): void {
         this.problems = data?.problems?.length
             ? data.problems
-            : [{ id: 'demo', label: 'Demo', icon: '😡', discomfort: 5 }];
+            : PROBLEMS_DEFAULT;
         this.weaponType = data?.weapon ?? 'egg';
         this.balls = [];
         this.isCountingDown = true;

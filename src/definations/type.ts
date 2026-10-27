@@ -30,3 +30,22 @@ export interface WeaponStats {
 export const REWARD_EMOJIS = ['🎉', '🤪', '🍕', '💵', '💐', '💎', '💖'];
 export const POWER_PER_HIT = 1;
 export const MONEY_PER_HIT = 5;
+
+export interface LevelOption {
+    value: number;
+    label: string;
+    icon: string;
+}
+
+export const LEVELS: LevelOption[] = [
+    { value: 3, label: 'Hơi phiền 😒', icon: '😒' },
+    { value: 5, label: 'Khó chịu 😠', icon: '😠' },
+    { value: 7, label: 'Rất bực 🤬', icon: '🤬' },
+    { value: 10, label: 'Cay đcđ 😭', icon: '😭' },
+];
+
+export const getIconByDiscomfort = (discomfort: number): string => {
+    return LEVELS.find((l) => l.value === discomfort)?.icon ?? '😠';
+};
+
+export const PROBLEMS_DEFAULT = [{ id: 'demo', label: 'Demo', icon: '😠', discomfort: 5 }];
