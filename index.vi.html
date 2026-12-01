@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV - Hoàng Minh Trí</title>
+    <link rel="icon" type="image/png" href="Futuristic%20Metallic%20MTRI%20Logo.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#ffffff',
+                        foreground: '#171717',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ẩn thanh cuộn ngang nhưng vẫn cho phép vuốt/kéo trên mobile & tablet */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Khung trang A4 cố định dành cho xuất PDF */
+        .pdf-page {
+            width: 794px;
+            height: 1122px;
+            padding: 40px 44px;
+            background-color: #ffffff;
+            color: #171717;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+
+            body>*:not(#pdf-print-fallback) {
+                display: none !important;
+            }
+
+            #pdf-print-fallback {
+                display: block !important;
+            }
+
+            .pdf-page {
+                page-break-after: always;
+                break-after: page;
+            }
+
+            .pdf-page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-background text-foreground antialiased">
+
+    <!-- Header Bar điều hướng vai trò -->
+    <nav
+        class="sticky top-0 z-20 border-b border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-800/80 backdrop-blur print:hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-10 h-14 flex items-center justify-between gap-3">
+            <a href="/index.html" class="inline-flex items-center shrink-0">
+                <img src="Futuristic Metallic MTRI Logo.png" alt="MTRI Logo"
+                    class="h-10 md:h-14 w-auto object-contain shrink-0" />
+            </a>
+            <div class="hidden md:flex items-center text-sm h-full">
+                <!-- Testing Dropdown -->
+                <div class="relative group h-full flex items-center" id="testing-dropdown">
+                    <button type="button" id="testing-dropdown-btn" aria-haspopup="menu" aria-expanded="false"
+                        class="relative h-full inline-flex items-center gap-1.5 px-3 font-medium transition-colors">
+                        <span>Testing</span>
+                        <svg id="testing-chevron" class="w-3.5 h-3.5 shrink-0 transition-transform duration-150"
+                            fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                        </svg>
+                        <span
+                            class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+                    </button>
+
+                    <!-- Menu thả xuống thiết kế lại -->
+                    <div id="testing-dropdown-menu" role="menu" aria-label="Chọn lĩnh vực kiểm thử"
+                        class="hidden absolute left-0 top-full pt-2 w-60 z-99">
+                        <div
+                            class="rounded-lg border border-neutral-200 dark:border-neutral-700 bg-background shadow-md p-1.5 space-y-1">
+                            <!-- Item 1: Internship -->
+                            <button type="button" role="menuitemradio" aria-checked="false" data-role="internship"
+                                class="role-btn dropdown-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                                <span class="flex-1 min-w-0">
+                                    <span class="item-title block text-sm font-medium leading-tight">Internship</span>
+                                    <span class="block text-xs text-foreground/65 mt-0.5 truncate">Manual, Playwright
+                                        &amp; JMeter</span>
+                                </span>
+                                <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                    fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                                </svg>
+                            </button>
+
+                            <!-- Item 2: Agentic Testing -->
+                            <button type="button" role="menuitemradio" aria-checked="false" data-role="agentic-test"
+                                class="role-btn dropdown-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                                <span class="flex-1 min-w-0">
+                                    <span class="item-title block text-sm font-medium leading-tight">Agentic
+                                        Testing</span>
+                                    <span class="block text-xs text-foreground/65 mt-0.5 truncate">Playwright MCP</span>
+                                </span>
+                                <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                    fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web -->
+                <button type="button" data-role="web"
+                    class="role-btn nav-tab relative group h-full inline-flex items-center px-3 font-semibold text-sky-500 bg-gray-100/60 dark:bg-neutral-700/60 transition-colors">
+                    <span>Web</span>
+                    <span
+                        class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-100 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+                </button>
+
+                <!-- Game -->
+                <button type="button" data-role="game"
+                    class="role-btn nav-tab relative group h-full inline-flex items-center px-3 font-medium transition-colors">
+                    <span>Game</span>
+                    <span
+                        class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+                </button>
+
+                <!-- WordPress -->
+                <button type="button" data-role="wordpress"
+                    class="role-btn nav-tab relative group h-full inline-flex items-center px-3 font-medium transition-colors">
+                    <span>WordPress</span>
+                    <span
+                        class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+                </button>
+
+                <span class="h-4 w-px bg-neutral-200 dark:bg-neutral-700 mx-2" aria-hidden="true"></span>
+
+                <!-- Tải CV (Desktop) -->
+                <button type="button" aria-label="Tải CV dạng PDF"
+                    class="download-cv-btn relative overflow-hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 hover:bg-gray-100 dark:hover:bg-neutral-700 text-sky-500 font-medium transition-colors disabled:cursor-wait">
+                    <span
+                        class="download-cv-progress-fill pointer-events-none absolute inset-y-0 left-0 w-0 bg-sky-500/15 transition-[width] duration-300 ease-out"></span>
+                    <span
+                        class="download-cv-progress-bar pointer-events-none absolute bottom-0 left-0 h-[2px] w-0 bg-sky-500 transition-[width] duration-300 ease-out"></span>
+                    <svg class="download-cv-icon relative z-10 w-4 h-4 shrink-0" fill="none" stroke="currentColor"
+                        stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" stroke-linecap="round" stroke-linejoin="round" />
+                        <line x1="12" x2="12" y1="15" y2="3" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <svg class="download-cv-spinner hidden relative z-10 w-4 h-4 shrink-0 animate-spin" fill="none"
+                        viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3">
+                        </circle>
+                        <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z">
+                        </path>
+                    </svg>
+                    <span class="relative z-10">Tải CV</span>
+                </button>
+            </div>
+
+            <!-- Mobile Nav -->
+            <div class="relative md:hidden h-full flex items-center" id="mobile-nav">
+                <button type="button" id="mobile-nav-btn" aria-haspopup="menu" aria-expanded="false"
+                    aria-label="Mở menu điều hướng"
+                    class="relative group h-full inline-flex items-center gap-2 px-3 text-sm font-medium transition-colors">
+                    <span id="mobile-nav-title">Web</span>
+                    <svg id="mobile-nav-chevron" class="w-4 h-4 shrink-0 transition-transform duration-150" fill="none"
+                        stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                    </svg>
+                    <span
+                        class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+                </button>
+                <div id="mobile-nav-menu" role="menu" aria-label="Chọn lĩnh vực"
+                    class="hidden absolute right-0 top-full pt-2 w-56 z-30">
+                    <div
+                        class="rounded-lg border border-neutral-200 dark:border-neutral-700 bg-background shadow-md p-1.5 space-y-1">
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="internship"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">Internship</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="agentic-test"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">Agentic Testing</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                        <div class="border-t border-neutral-200 dark:border-neutral-700 my-1"></div>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="web"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">Web</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="game"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">Game</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="wordpress"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">WordPress</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                        <div class="border-t border-neutral-200 dark:border-neutral-700 my-1"></div>
+                        <!-- Tải CV (Mobile) -->
+                        <button type="button" role="menuitem" aria-label="Tải CV dạng PDF"
+                            class="download-cv-btn relative overflow-hidden w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-sky-500 font-medium hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors disabled:cursor-wait">
+                            <span
+                                class="download-cv-progress-fill pointer-events-none absolute inset-y-0 left-0 w-0 bg-sky-500/15 transition-[width] duration-300 ease-out"></span>
+                            <span
+                                class="download-cv-progress-bar pointer-events-none absolute bottom-0 left-0 h-[2px] w-0 bg-sky-500 transition-[width] duration-300 ease-out"></span>
+                            <svg class="download-cv-icon relative z-10 w-4 h-4 shrink-0" fill="none"
+                                stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" stroke-linecap="round" stroke-linejoin="round" />
+                                <line x1="12" x2="12" y1="15" y2="3" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <svg class="download-cv-spinner hidden relative z-10 w-4 h-4 shrink-0 animate-spin"
+                                fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                    stroke-width="3"></circle>
+                                <path class="opacity-90" fill="currentColor"
+                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                            </svg>
+                            <span class="relative z-10 text-sm">Tải CV</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Khung CV cố định bên ngoài -->
+    <main class="max-w-5xl mx-auto px-4 py-8 sm:px-10 sm:py-12 print:hidden">
+
+        <!-- Phần đầu cố định (Chỉ thay đổi tên vai trò) -->
+        <header
+            class="pb-7 border-b border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row md:items-start md:justify-between gap-5">
+            <div>
+                <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">HOANG MINH TRI</h1>
+                <p id="cv-role-title" class="text-base sm:text-2xl font-medium text-sky-500 mt-1"></p>
+            </div>
+
+            <div class="flex flex-wrap sm:flex-col sm:items-end gap-2 text-sm">
+                <span class="inline-flex items-center gap-2 text-foreground">
+                    <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2 21h20" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 8v3" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v3" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8v3" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 4h.01" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4h.01" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 4h.01" />
+                    </svg>
+                    2004
+                </span>
+
+                <a href="tel:0123456789"
+                    class="inline-flex items-center gap-2 text-foreground hover:text-sky-500 hover:underline transition-colors">
+                    <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    0123 456 789
+                </a>
+
+                <a href="mailto:mtridev352@gmail.com"
+                    class="w-full sm:w-auto inline-flex min-w-0 items-center gap-2 break-all text-foreground hover:text-sky-500 hover:underline transition-colors">
+                    <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                    mtridev352@gmail.com
+                </a>
+
+                <!-- Social Media & GitHub -->
+                <div class="w-full md:w-auto flex items-center gap-3.5 pt-1">
+                    <a href="https://github.com/mtrideveloper" target="_blank" aria-label="GitHub" title="GitHub"
+                        class="text-sky-500 hover:text-sky-400 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 18c-4.51 2-5-2-7-2" />
+                        </svg>
+                    </a>
+
+                    <a href="https://www.facebook.com/minh.tri.267222" target="_blank" aria-label="Facebook"
+                        title="Facebook" class="text-sky-500 hover:text-sky-400 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+
+                    <a href="https://www.instagram.com/_mtri433/" target="_blank" aria-label="Instagram"
+                        title="Instagram" class="text-sky-500 hover:text-sky-400 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+
+                    <a href="https://tiktok.com/@_mtri433" target="_blank" aria-label="TikTok" title="TikTok"
+                        class="text-sky-500 hover:text-sky-400 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                        </svg>
+                    </a>
+
+                    <a href="https://www.youtube.com/@mtri433" target="_blank" aria-label="YouTube" title="YouTube"
+                        class="text-sky-500 hover:text-sky-400 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m10 15 5-3-5-3z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Phần thân 2 cột -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-8">
+
+            <!-- Cột trái: Công nghệ + Học vấn cố định -->
+            <aside class="lg:col-span-4 space-y-8 lg:border-r lg:border-neutral-200 dark:lg:border-neutral-800 lg:pr-8">
+                <!-- Công nghệ (Thay đổi theo vai trò) -->
+                <section>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-sky-500 mb-4">Công nghệ</h2>
+                    <div id="cv-skills" class="space-y-4 text-sm"></div>
+                </section>
+
+                <!-- Học vấn -->
+                <section class="pt-6 border-t border-neutral-200 dark:border-neutral-800">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-sky-500 mb-3">Học vấn</h2>
+                    <div class="text-sm space-y-1">
+                        <h3 class="font-bold">Đại Học Kỹ Thuật – Công Nghệ Cần Thơ (CTUT)</h3>
+                        <p><span class="font-semibold">Ngành:</span> Kỹ Thuật Phần Mềm</p>
+                        <p><span class="font-semibold">Học lực:</span> Giỏi</p>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Cột phải: Nội dung chi tiết theo vai trò -->
+            <div class="lg:col-span-8 space-y-8">
+
+                <!-- Kinh nghiệm / Dự án -->
+                <section>
+                    <h2 id="cv-experience-heading" class="text-sm font-bold uppercase tracking-wider text-sky-500 mb-5">
+                    </h2>
+
+                    <div id="cv-experience" class="space-y-6"></div>
+                </section>
+
+                <!-- Ảnh review dự án (Tự động hiển thị nếu vai trò có ảnh) -->
+                <section id="cv-gallery-section"
+                    class="hidden pt-6 border-t border-neutral-200 dark:border-neutral-800 print:hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-sky-500">1 số hình ảnh</h2>
+                        <span id="gallery-count" class="text-xs text-neutral-500"></span>
+                    </div>
+
+                    <div class="relative">
+                        <!-- Nút cuộn trái -->
+                        <button type="button" id="gallery-prev-btn" aria-label="Cuộn sang trái"
+                            class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 hover:bg-gray-100 dark:hover:bg-neutral-700 text-foreground shadow-sm transition-colors disabled:opacity-30 disabled:pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" />
+                            </svg>
+                        </button>
+
+                        <!-- Hàng hiển thị 3 ảnh (cho phép kéo ngang trên mobile/tablet, ẩn scrollbar) -->
+                        <div id="cv-gallery-track"
+                            class="flex items-center gap-3 overflow-x-auto lg:overflow-x-hidden no-scrollbar touch-pan-x">
+                        </div>
+
+                        <!-- Nút cuộn phải -->
+                        <button type="button" id="gallery-next-btn" aria-label="Cuộn sang phải"
+                            class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 hover:bg-gray-100 dark:hover:bg-neutral-700 text-foreground shadow-sm transition-colors disabled:opacity-30 disabled:pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Vùng render PDF ẩn (mỗi vị trí 1 trang A4, có bộ khung cố định, không ảnh, không badge) -->
+    <div id="pdf-render-stage" aria-hidden="true"
+        style="position: fixed; left: -10000px; top: 0; width: 794px; background: #ffffff; color: #171717; z-index: -1; pointer-events: none;">
+    </div>
+
+    <!-- Vùng dự phòng khi dùng window.print() -->
+    <div id="pdf-print-fallback" class="hidden"></div>
+
+    <!-- Modal xem ảnh toàn màn hình -->
+    <div id="image-modal" role="dialog" aria-modal="true" aria-label="Xem ảnh kích thước lớn"
+        class="hidden fixed inset-0 z-50 bg-neutral-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 print:hidden">
+        <!-- Thanh trên cùng: Bộ đếm & Nút đóng -->
+        <div
+            class="absolute top-4 left-4 right-4 flex items-center justify-between text-white text-sm pointer-events-none">
+            <span id="modal-counter"
+                class="px-3 py-1 rounded bg-neutral-900/80 border border-neutral-700 font-mono text-xs">1 / 1</span>
+            <button type="button" id="modal-close-btn" aria-label="Đóng"
+                class="pointer-events-auto p-2 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Nút lùi ảnh -->
+        <button type="button" id="modal-prev-btn" aria-label="Ảnh trước"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 p-2.5 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" />
+            </svg>
+        </button>
+
+        <!-- Ảnh phóng to giữ nguyên tỉ lệ gốc -->
+        <img id="modal-image" src="" alt="Chi tiết hình ảnh dự án"
+            class="max-w-[90vw] max-h-[85vh] w-auto h-auto object-contain rounded border border-neutral-700 shadow-lg select-none" />
+
+        <!-- Nút tiến ảnh -->
+        <button type="button" id="modal-next-btn" aria-label="Ảnh tiếp theo"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 p-2.5 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        // Giữ nguyên badge khi xem trực tiếp trên web
+        const badge = (text) =>
+            `<span class="px-1 rounded font-mono text-[13px] border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80">${text}</span>`;
+
+        // Bỏ badge khi xuất PDF để nội dung hiển thị liền mạch, không lệch khung
+        const pdfBadge = (text) => text;
+
+        const cvContent = {
+            web: {
+                roleTitle: 'Web Developer',
+                skills: `
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Backend</h3>
+                <p class="leading-relaxed">Java Spring Boot framework, Spring Security, FFmpeg và các thư viện khác.</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Frontend</h3>
+                <p class="leading-relaxed">Next.js, Tailwind CSS, MUI, AnalyserNode API và các thư viện khác.</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Hạ tầng và cơ sở dữ liệu</h3>
+                <p class="leading-relaxed">Cloudflare R2, Docker, MongoDB.</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Quản lý mã nguồn</h3>
+                <p class="leading-relaxed">Git, GitHub.</p>
+            </div>
+        `,
+                experienceHeading: 'Dự án',
+                experience: `
+            <article class="pl-4 border-l-2 border-sky-500">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-2">
+                    <h3 class="text-base font-bold">Noname — Website nghe này nghe kia</h3>
+                    <span class="text-xs font-semibold text-sky-500 shrink-0">2026</span>
+                </div>
+                <a href="https://msound.vercel.app/" target="_blank"
+                    class="inline-flex items-center gap-2 text-sm text-foreground hover:text-sky-500 hover:underline transition-colors mb-3">
+                    <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                    <span>msound.vercel.app</span>
+                </a>                
+                <div class="space-y-2 text-sm leading-relaxed text-justify">
+                    <p><span class="font-semibold">Chức năng nền tảng:</span> Xây dựng nền tảng nghe và chia sẻ âm thanh ngắn với tìm kiếm âm thanh/người dùng; Đăng tải, phát, yêu thích và lưu âm thanh; Tạo playlist; Theo dõi người đăng khác. Chủ sở hữu kiểm soát quyền truy cập từng âm thanh (công khai, người theo dõi, người được chọn hoặc loại trừ) và quyền private/public cho playlist.</p>
+                    <p><span class="font-semibold">Xác thực và bảo mật:</span> Tích hợp ${badge('Google/GitHub OAuth2')}, cấp JWT qua HttpOnly Cookie và hỗ trợ ${badge('Refresh Token')}; cho phép xem phiên hiện tại cùng các phiên đăng nhập khác (thiết bị, trình duyệt, IP, thời gian và trạng thái), rồi đăng xuất từng phiên hoặc tất cả phiên khác sau khi xác thực PIN.</p>
+                    <p><span class="font-semibold">Thống kê:</span> Ghi nhận phiên nghe, tiến độ, hoàn tất, bỏ qua, lượt nghe, thời lượng nghe, tương tác và tỷ lệ giữ chân. Studio tổng hợp thống kê tổng quan, theo từng âm thanh và theo giai đoạn 7 ngày, 30 ngày, 90 ngày, 1 năm hoặc từ trước tới nay.</p>
+                    <p><span class="font-semibold">Gợi ý cá nhân hóa:</span> Xây dựng gợi ý ${badge('Content-based')} từ lịch sử nghe, lượt thích, playlist và nội dung; dùng âm thanh phổ biến làm phương án dự phòng khi thiếu dữ liệu. Kết hợp ${badge('FastAPI Python')} với ${badge('ONNX')} (phù hợp với môi trường triển khai miễn phí trên Render) để tạo embedding 384 chiều chuẩn hóa từ metadata và tính độ tương đồng Cosine.</p>
+                    <p><span class="font-semibold">Giao diện:</span> Dark/light tùy vào thiết bị và đáp ứng trên màn hình PC, tablet và điện thoại.</p>
+                </div>
+            </article>
+        `,
+                pdfExperience: `
+            <article style="padding-left: 14px; border-left: 2px solid #0ea5e9;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 4px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin: 0;">Noname — Website nghe này nghe kia</h3>
+                    <span style="font-size: 11px; font-weight: 600; color: #0ea5e9;">2026</span>
+                </div>
+                <div style="font-size: 12px; color: #0ea5e9; margin-bottom: 10px;">msound.vercel.app</div>
+                <div style="font-size: 12px; line-height: 1.6; text-align: justify; display: flex; flex-direction: column; gap: 8px;">
+                    <p style="margin: 0;"><strong>Chức năng nền tảng:</strong> Nền tảng nghe và chia sẻ âm thanh ngắn hỗ trợ tìm kiếm âm thanh/người dùng; đăng tải, phát, yêu thích, lưu âm thanh, tạo playlist và theo dõi người đăng. Kiểm soát quyền truy cập từng âm thanh (công khai, người theo dõi, người được chọn/loại trừ) và quyền private/public cho playlist.</p>
+                    <p style="margin: 0;"><strong>Xác thực &amp; bảo mật:</strong> Tích hợp ${pdfBadge('Google/GitHub OAuth2')}, cấp JWT qua HttpOnly Cookie và ${pdfBadge('Refresh Token')}; quản lý phiên đăng nhập theo thiết bị, trình duyệt, IP, thời gian và hỗ trợ đăng xuất từng phiên hoặc tất cả phiên khác sau khi xác thực PIN.</p>
+                    <p style="margin: 0;"><strong>Thống kê:</strong> Ghi nhận tiến độ, hoàn tất, bỏ qua, lượt nghe, thời lượng và tỷ lệ giữ chân. Studio tổng hợp số liệu tổng quan và theo từng âm thanh qua các mốc 7 ngày, 30 ngày, 90 ngày, 1 năm hoặc toàn thời gian.</p>
+                    <p style="margin: 0;"><strong>Gợi ý cá nhân hóa:</strong> Xây dựng gợi ý ${pdfBadge('Content-based')} từ lịch sử nghe, lượt thích, playlist; dùng âm thanh phổ biến làm phương án dự phòng. Kết hợp ${pdfBadge('FastAPI Python')} với ${pdfBadge('ONNX')} (tối ưu cho môi trường Render miễn phí) tạo embedding 384 chiều chuẩn hóa từ metadata và tính độ tương đồng Cosine.</p>
+                    <p style="margin: 0;"><strong>Giao diện:</strong> Hỗ trợ Dark/Light mode tự động theo thiết bị và thiết kế responsive cho PC, tablet và điện thoại.</p>
+                </div>
+            </article>
+        `,
+                gallery: [
+                    'web/msound-1.png',
+                    'web/msound-2.png',
+                    'web/msound-3.png',
+                    'web/msound-4.png',
+                    'web/msound-5.png',
+                    'web/msound-6.png',
+                    'web/msound-7.png',
+                    'web/msound-8.png',
+                    'web/msound-9.png',
+                    'web/msound-10.png',
+                    'web/msound-11.png',
+                    'web/msound-12.png',
+                    'web/msound-13.png',
+                    'web/msound-14.png',
+                    'web/msound-15.png',
+                    'web/msound-16.png',
+                    'web/msound-17.png',
+                    'web/msound-18.png',
+                    'web/msound-19.png'
+                ]
+            },
+
+            'internship': {
+                roleTitle: 'Software Tester',
+                skills: `
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Automation Testing</h3>
+                <p class="leading-relaxed">Playwright (Java), JUnit 5, Apache Maven.</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Performance Testing</h3>
+                <p class="leading-relaxed">Apache JMeter, load và stress testing, tùy chỉnh mã nguồn JMeter.</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Công cụ</h3>
+                <p class="leading-relaxed">Java, Postman, Git và GitHub.</p>
+            </div>
+        `,
+                experienceHeading: 'Kinh nghiệm thực tập',
+                experience: `
+            <article class="pl-4 border-l-2 border-sky-500">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-3">
+                    <h3 class="text-base font-bold">Kiểm thử website dr.net.vn</h3>
+                    <span class="text-xs font-semibold text-sky-500 shrink-0">06/2026</span>
+                </div>
+
+                <div class="space-y-4 text-sm leading-relaxed text-justify">
+                    <div>
+                        <h4 class="font-semibold">1. Kiểm thử thủ công và lập kế hoạch</h4>
+                        <div class="mt-1 space-y-2">
+                            <p><span class="font-medium">Phạm vi kiểm thử:</span> Xây dựng lộ trình kiểm thử và phân tách kịch bản chức năng cho hai tác nhân <strong>User</strong> và <strong>Admin</strong>.</p>
+                            <p><span class="font-medium">Thiết kế Test Case và báo cáo lỗi:</span> Viết test case bao phủ luồng, dữ liệu sai định dạng, giá trị biên (độ dài ký tự, dung lượng và định dạng file tải lên); ghi nhận Bug Report kèm log/hình ảnh/video (nếu có) và thực hiện kiểm thử hồi quy.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold">2. Kiểm thử tự động giao diện (Playwright Java + JUnit 5)</h4>
+                        <div class="mt-1 space-y-2">
+                            <p><span class="font-medium">Cấu trúc framework:</span> Viết các test script trong module test của dự án Maven.</p>
+                            <p><span class="font-medium">Kịch bản kiểm thử:</span> Phát triển bộ test tham số hóa ${badge('LoginTestCase')} kiểm tra dữ liệu hợp lệ, sai định dạng và dữ liệu biên (ví dụ sđt quá dài); đối chiếu thông báo lỗi <span class="px-1 rounded font-mono text-[13px] bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">.alert-danger</span> <span class="px-1 rounded font-mono text-[13px] bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">.invalid-warning</span> và chuyển hướng đúng đích.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold">3. Kiểm thử hiệu năng (Apache JMeter)</h4>
+                        <div class="mt-1 space-y-2">
+                            <p>Tùy chỉnh mã nguồn JMeter (bổ sung tooltip, tìm kiếm toàn cây GUI và nút cào HTTPS Proxies); xoay vòng Proxy IP qua ${badge('CSV Data Set Config')} kết hợp ${badge('JSR223 PostProcessor')} để debug.</p>
+                            <p><span class="font-medium">Load Testing (300 V-users):</span> Thiết kế kịch bản có xác thực cho luồng cập nhật ảnh đại diện ${badge('POST /tai-khoan/thong-tin')} dạng ${badge('multipart/form-data')}, Ramp-up 100s, tự động trích xuất và làm mới ${badge('csrf_token')} từ HTML cho từng phiên.</p>
+                            <p><span class="font-medium">Stress Testing (8.000 V-users):</span> Kiểm thử chịu tải trên trang cửa hàng ${badge('/cua-hang/test')}, Ramp-up 1000s kết hợp ${badge('Think Time')} để xác định ngưỡng chịu tải.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-neutral-200 dark:border-neutral-800">
+                        <h4 class="font-semibold">4. Kết quả đạt được và phân tích</h4>
+                        <div class="mt-1.5 space-y-2">
+                            <p><span class="font-medium">Đo lường độ trễ qua Proxy (JMeter HTML Dashboard):</span> Tổng hợp chỉ số thời gian phản hồi từ báo cáo ${badge('jtl_report')} với mức trung vị đạt <strong>710 ms</strong> và phân vị thứ 95 (chỉ 5% yêu cầu vượt ngưỡng này) đạt <strong>3.438 ms</strong>.</p>
+                            <p>Phân tích <strong>248 lỗi HTTP 500</strong> tại bước ${badge('0.3 re get csrf_token')} (qua 3 Proxy IP: 83, 83 và 82 lỗi) trong khi bước đăng nhập ${badge('0.2 dang nhap')} vẫn trả về ${badge('200 OK')}. Xác định được quy luật chặn của hệ thống: sau <strong>7 yêu cầu ${badge('POST /dang-nhap')} liên tiếp</strong> từ cùng một Proxy IP, máy chủ chặn các yêu cầu tiếp theo và chuyển hướng về trang chủ.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `,
+                pdfExperience: `
+            <article style="padding-left: 14px; border-left: 2px solid #0ea5e9;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 8px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin: 0;">Kiểm thử website dr.net.vn</h3>
+                    <span style="font-size: 11px; font-weight: 600; color: #0ea5e9;">06/2026</span>
+                </div>
+                <div style="font-size: 12px; line-height: 1.6; text-align: justify; display: flex; flex-direction: column; gap: 9px;">
+                    <div>
+                        <h4 style="font-weight: 600; margin: 0 0 2px 0;">1. Kiểm thử thủ công &amp; lập kế hoạch</h4>
+                        <p style="margin: 0;">Xây dựng lộ trình và phân tách kịch bản chức năng cho <strong>User</strong> và <strong>Admin</strong>; thiết kế test case bao phủ luồng chính, dữ liệu sai định dạng, giá trị biên (độ dài ký tự, dung lượng/định dạng file tải lên); ghi nhận Bug Report kèm bằng chứng và thực hiện kiểm thử hồi quy.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 600; margin: 0 0 2px 0;">2. Kiểm thử tự động giao diện (Playwright Java + JUnit 5)</h4>
+                        <p style="margin: 0;">Tổ chức test script trong module Maven; phát triển bộ test tham số hóa ${pdfBadge('LoginTestCase')} kiểm tra dữ liệu hợp lệ, sai định dạng, giá trị biên; đối chiếu thông báo lỗi ${pdfBadge('.alert-danger')}, ${pdfBadge('.invalid-warning')} và chuyển hướng đúng đích.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 600; margin: 0 0 2px 0;">3. Kiểm thử hiệu năng (Apache JMeter)</h4>
+                        <p style="margin: 0;">Tùy chỉnh mã nguồn JMeter (tooltip, tìm kiếm toàn cây GUI, cào HTTPS Proxies); xoay vòng Proxy IP qua ${pdfBadge('CSV Data Set Config')} và ${pdfBadge('JSR223 PostProcessor')}. Thực hiện <strong>Load Testing (300 V-users)</strong> luồng cập nhật ảnh đại diện ${pdfBadge('POST /tai-khoan/thong-tin')} (${pdfBadge('multipart/form-data')}, Ramp-up 100s, tự động làm mới ${pdfBadge('csrf_token')}) và <strong>Stress Testing (8.000 V-users)</strong> trang ${pdfBadge('/cua-hang/test')} (Ramp-up 1000s, Think Time).</p>
+                    </div>
+                    <div style="padding-top: 7px; border-top: 1px solid #e5e5e5;">
+                        <h4 style="font-weight: 600; margin: 0 0 2px 0;">4. Kết quả đạt được &amp; phân tích</h4>
+                        <p style="margin: 0;">Đo lường độ trễ từ báo cáo ${pdfBadge('jtl_report')} đạt trung vị <strong>710 ms</strong> và phân vị thứ 95 đạt <strong>3.438 ms</strong>. Phân tích <strong>248 lỗi HTTP 500</strong> tại bước ${pdfBadge('0.3 re get csrf_token')} dù ${pdfBadge('0.2 dang nhap')} vẫn trả về ${pdfBadge('200 OK')}, xác định máy chủ chặn yêu cầu tiếp theo sau <strong>7 lần ${pdfBadge('POST /dang-nhap')} liên tiếp</strong> từ cùng một Proxy IP.</p>
+                    </div>
+                </div>
+            </article>
+        `,
+                gallery: [
+                    'intern/intern-playwright-gallery-1.png',
+                    'intern/intern-jmeter-gallery-1.png',
+                    'intern/intern-jmeter-gallery-2.png',
+                    'intern/intern-jmeter-gallery-3.png',
+                    'intern/intern-jmeter-gallery-4.png',
+                    'intern/intern-jmeter-gallery-5.png',
+                    'intern/intern-jmeter-gallery-6.png',
+                    'intern/intern-jmeter-gallery-7.png'
+                ]
+            },
+
+            'agentic-test': {
+                roleTitle: 'Software Tester',
+                skills: `
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Playwright MCP</h3>
+                <p class="leading-relaxed">Kiểm thử đáp ứng đa thiết bị. Kiểm thử biên, XSS/SQLi, điều hướng, giả lập lỗi HTTP (403, 404, 500) và ngắt kết nối mạng.</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <p class="leading-relaxed">Thiết kế prompt xuất báo cáo Markdown, phân loại mức độ nghiêm trọng và lưu trữ bằng chứng lỗi.</p>
+            </div>
+        `,
+                experienceHeading: 'Dự án',
+                experience: `
+            <article class="pl-4 border-l-2 border-sky-500">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-3">
+                    <h3 class="text-base font-bold">Kiểm thử Website CTUET và Subdomain</h3>
+                    <span class="text-xs font-semibold text-sky-500 shrink-0">2026</span>
+                </div>
+
+                <div class="space-y-4 text-sm leading-relaxed text-justify">
+                    <div>
+                        <h4 class="font-semibold">1. Cấu trúc báo cáo và quy trình tự động hóa</h4>
+                        <p class="mt-1">Thiết lập Prompt quy chuẩn kết quả kiểm thử thành bảng Markdown 10 cột (${badge('Mã TC')}, ${badge('Trình duyệt / Thiết bị')}, ${badge('Dữ liệu kiểm thử')}, ${badge('Thành phần UI / Hành động')}, ${badge('Kết quả mong đợi')}, ${badge('Kết quả thực tế')}, ${badge('Trạng thái')}, ${badge('Mức độ nghiêm trọng')}, ${badge('Bằng chứng')}, ${badge('Thông tin thêm')}); tự động gắn nhãn mức độ lỗi (${badge('Critical')}, ${badge('High')}, ${badge('Medium')}, ${badge('Low')}), xuất tệp ${badge('report.md')} và lưu ảnh chụp màn hình vào thư mục ${badge('screenshots/')} theo dấu thời gian.</p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold">2. Kiểm thử form đăng nhập (${badge('sinhvien.ctuet.edu.vn')} — 50 TC, Pass 84%)</h4>
+                        <p class="mt-1">Kiểm tra ràng buộc dữ liệu, bảo mật XSS/SQLi, luồng điều hướng và hiển thị đa thiết bị; phát hiện 7 lỗi gồm thiếu giới hạn độ dài ký tự (${badge('maxLength=-1')}), thiếu thuộc tính ${badge('required')} ở trường Captcha và chưa vô hiệu hóa nút khi đang gửi dữ liệu.</p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold">3. Kiểm thử giao diện trang chủ (${badge('ctuet.edu.vn')} — 50 TC, Pass 92%)</h4>
+                        <p class="mt-1">Kiểm tra thanh tìm kiếm, carousel, phân trang, điều hướng 28 liên kết đơn vị/subdomain và responsive; phát hiện thanh tìm kiếm chuyển trang nhưng không lọc dữ liệu theo từ khóa, trang tiếng Anh (${badge('en.ctuet.edu.vn')}) trả về ${badge('HTTP 503')} và tràn ngang 6px trên khung hình Tablet (768x1024).</p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold">4. Giả lập lỗi máy chủ và mất kết nối (${badge('khoacntt.ctuet.edu.vn')} — 30 TC, Pass 60%)</h4>
+                        <p class="mt-1">Chặn và điều hướng request để mô phỏng lỗi ${badge('HTTP 403/404/500')}, ngắt mạng và độ trễ tải trang; ghi nhận hệ thống chưa có giao diện thông báo thân thiện hoặc cơ chế thử lại khi mất kết nối và thiếu ảnh dự phòng khi tài nguyên lỗi (24/26 ảnh bị vỡ hiển thị).</p>
+                    </div>
+                </div>
+            </article>
+        `,
+                pdfExperience: `
+            <article style="padding-left: 14px; border-left: 2px solid #0ea5e9;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 8px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin: 0;">Kiểm thử Website CTUET và Subdomain</h3>
+                    <span style="font-size: 11px; font-weight: 600; color: #0ea5e9;">2026</span>
+                </div>
+                <div style="font-size: 12px; line-height: 1.6; text-align: justify; display: flex; flex-direction: column; gap: 9px;">
+                    <div>
+                        <h4 style="font-weight: 600; margin: 0 0 2px 0;">1. Cấu trúc báo cáo &amp; quy trình tự động hóa</h4>
+                        <p style="margin: 0;">Chuẩn hóa Prompt xuất bảng Markdown 10 cột (${pdfBadge('Mã TC')}, ${pdfBadge('Thiết bị')}, ${pdfBadge('Dữ liệu')}, ${pdfBadge('Hành động')}, ${pdfBadge('Mong đợi')}, ${pdfBadge('Thực tế')}, ${pdfBadge('Trạng thái')}, ${pdfBadge('Mức độ')}, ${pdfBadge('Bằng chứng')}, ${pdfBadge('Ghi chú')}); tự động phân loại (${pdfBadge('Critical')}, ${pdfBadge('High')}, ${pdfBadge('Medium')}, ${pdfBadge('Low')}), xuất ${pdfBadge('report.md')} và lưu ảnh chụp màn hình vào ${pdfBadge('screenshots/')}.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 600; margin: 0 0 2px 0;">2. Kiểm thử form đăng nhập (${pdfBadge('sinhvien.ctuet.edu.vn')} — 50 TC, Pass 84%)</h4>
+                        <p style="margin: 0;">Kiểm tra ràng buộc dữ liệu, bảo mật XSS/SQLi, điều hướng và responsive; phát hiện 7 lỗi gồm thiếu giới hạn độ dài ký tự (${pdfBadge('maxLength=-1')}), thiếu ${pdfBadge('required')} ở Captcha và chưa vô hiệu hóa nút khi đang gửi dữ liệu.</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 600; margin: 0 0 2px 0;">3. Kiểm thử giao diện trang chủ (${pdfBadge('ctuet.edu.vn')} — 50 TC, Pass 92%)</h4>
+                        <p style="margin: 0;">Kiểm tra tìm kiếm, carousel, phân trang, 28 liên kết đơn vị/subdomain và responsive; phát hiện thanh tìm kiếm không lọc theo từ khóa, trang tiếng Anh (${pdfBadge('en.ctuet.edu.vn')}) trả về ${pdfBadge('HTTP 503')} và tràn ngang 6px trên Tablet (768x1024).</p>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 600; margin: 0 0 2px 0;">4. Giả lập lỗi máy chủ &amp; mất kết nối (${pdfBadge('khoacntt.ctuet.edu.vn')} — 30 TC, Pass 60%)</h4>
+                        <p style="margin: 0;">Chặn và điều hướng request mô phỏng ${pdfBadge('HTTP 403/404/500')}, ngắt mạng và độ trễ; ghi nhận thiếu giao diện thông báo/thử lại khi mất kết nối và thiếu ảnh dự phòng (24/26 ảnh bị vỡ hiển thị).</p>
+                    </div>
+                </div>
+            </article>
+        `,
+                gallery: [
+                    'playwright/playwright-mcp-khoacntt-bug_TC05.png',
+                    'playwright/playwright-mcp-khoacntt-bug_TC01.png',
+                    'playwright/playwright-mcp-khoacntt-bug_TC11.png',
+                    'playwright/playwright-mcp-login-bug_TC48.png'
+                ]
+            },
+
+            game: {
+                roleTitle: 'Game Developer',
+                skills: `
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Game engine</h3>
+                <p class="leading-relaxed">Unity 3D</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Kỹ thuật</h3>
+                <p class="leading-relaxed">Cinemachine, Object Pooling, Audio Mixer, vật lý 3D và xử lý va chạm.</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Online</h3>
+                <p class="leading-relaxed">Netcode for GameObjects, Unity Gaming Services (Lobby, Relay, Authentication, Cloud Save).</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Quản lý mã nguồn</h3>
+                <p class="leading-relaxed">Git, GitHub.</p>
+            </div>
+        `,
+                experienceHeading: 'Dự án',
+                experience: `
+            <article class="pl-4 border-l-2 border-sky-500">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-1.5">
+                    <h3 class="text-base font-bold">Space Shooter 3D — Game bắn tàu không gian</h3>
+                    <span class="text-xs font-semibold text-sky-500 shrink-0">4 tháng</span>
+                </div>
+                <div class="flex flex-col gap-1.5 mb-3">
+                    <a href="https://youtu.be/Vx4XqQ0eKcM?si=apthNyG6sa09R0gL" target="_blank"
+                        class="inline-flex items-center gap-2 text-sm text-foreground hover:text-sky-500 hover:underline transition-colors w-fit">
+                        <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg>
+                        <span>youtu.be/Vx4XqQ0eKcM <span class="font-medium">(Demo Offline)</span></span>
+                    </a>
+                    <a href="https://github.com/mtrideveloper/Spaceship-Shooting-3D-Document/blob/main/Spaceship%20Shooting%203D.pdf" target="_blank"
+                        class="inline-flex items-center gap-2 text-sm text-foreground hover:text-sky-500 hover:underline transition-colors w-fit">
+                        <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg>
+                        <span>github.com/mtrideveloper/Spaceship-Shooting-3D-Document <span class="font-medium">(Tài liệu mô tả — Online)</span></span>
+                    </a>
+                </div>
+                <div class="space-y-2 text-sm leading-relaxed text-justify">
+                    <p>
+                        <span class="font-semibold">Gameplay: </span> Hỗ trợ chuyển đổi góc nhìn thứ nhất (buồng lái) và góc nhìn thứ ba bằng thư viện ${badge('Cinemachine')}. Xây dựng cơ chế điều khiển phi thuyền, hệ thống vũ khí, kỹ năng mở khóa theo cấp độ, phi thuyền đối thủ và chướng ngại vật.
+                    </p>
+                    <p>
+                        <span class="font-semibold">Hệ thống tiến trình và tài nguyên:</span> Thiết kế nhiệm vụ ngày làm mới sau 00:00, tích lũy kinh nghiệm lên cấp và vào cửa hàng để mua tàu; Xem mô hình tàu 3D xoay 360 độ. Tái sử dụng GameObject bằng ${badge('Prefab')}, tiết kiệm bộ nhớ nhờ kỹ thuật ${badge('Object Pooling')}.
+                    </p>
+                    <p>
+                        <span class="font-semibold">Multiplayer và lưu trữ đám mây:</span> Tích hợp ${badge('Unity Authentication')} và ${badge('Cloud Save')} để đăng nhập và đồng bộ dữ liệu người chơi. Xây dựng chế độ trực tuyến (2–10 người/phòng) bằng ${badge('Unity Lobby')} kết hợp kênh truyền ${badge('Unity Relay')} và đồng bộ trạng thái; Sử dụng ${badge('Netcode for GameObjects')} để quản lý các GameObject thời gian thực.
+                    </p>
+                </div>
+            </article>
+        `,
+                pdfExperience: `
+            <article style="padding-left: 14px; border-left: 2px solid #0ea5e9;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 4px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin: 0;">Space Shooter 3D — Game bắn tàu không gian</h3>
+                    <span style="font-size: 11px; font-weight: 600; color: #0ea5e9;">4 tháng</span>
+                </div>
+                <div style="font-size: 11.5px; color: #0ea5e9; margin-bottom: 10px; display: flex; flex-direction: column; gap: 2px;">
+                    <span>youtu.be/Vx4XqQ0eKcM (Demo Offline)</span>
+                    <span>github.com/mtrideveloper/Spaceship-Shooting-3D-Document (Tài liệu Online)</span>
+                </div>
+                <div style="font-size: 12px; line-height: 1.6; text-align: justify; display: flex; flex-direction: column; gap: 8px;">
+                    <p style="margin: 0;"><strong>Gameplay:</strong> Hỗ trợ chuyển đổi góc nhìn thứ nhất (buồng lái) và thứ ba với ${pdfBadge('Cinemachine')}; xây dựng điều khiển phi thuyền, hệ thống vũ khí, kỹ năng mở khóa theo cấp độ, phi thuyền đối thủ và chướng ngại vật.</p>
+                    <p style="margin: 0;"><strong>Hệ thống tiến trình &amp; tài nguyên:</strong> Nhiệm vụ ngày làm mới sau 00:00, tích lũy kinh nghiệm lên cấp và cửa hàng mua tàu với mô hình 3D xoay 360 độ; tái sử dụng GameObject qua ${pdfBadge('Prefab')} và tối ưu bộ nhớ bằng ${pdfBadge('Object Pooling')}.</p>
+                    <p style="margin: 0;"><strong>Multiplayer &amp; lưu trữ đám mây:</strong> Tích hợp ${pdfBadge('Unity Authentication')} và ${pdfBadge('Cloud Save')} để đồng bộ dữ liệu người chơi; xây dựng chế độ trực tuyến (2–10 người/phòng) với ${pdfBadge('Unity Lobby')}, ${pdfBadge('Unity Relay')} và đồng bộ trạng thái thời gian thực qua ${pdfBadge('Netcode for GameObjects')}.</p>
+                </div>
+            </article>
+        `,
+                gallery: [
+                    'game/game-gallery-1.png',
+                    'game/game-gallery-2.png',
+                    'game/game-gallery-3.png',
+                    'game/game-gallery-4.png',
+                    'game/game-gallery-5.png',
+                    'game/game-gallery-6.png',
+                    'game/game-gallery-7.png',
+                    'game/game-gallery-8.png',
+                    'game/game-gallery-9.png'
+                ]
+            },
+
+            wordpress: {
+                roleTitle: 'WordPress Developer',
+                skills: `
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Theme và plugin</h3>
+                <p class="leading-relaxed">Theme Astra, Sepay Gateway, WooCommerce và Code Snippets.</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Hosting và cơ sở dữ liệu</h3>
+                <p class="leading-relaxed">InfinityFree + PHPMyAdmin và MySQL</p>
+            </div>
+        `,
+                experienceHeading: 'MotionLab WordPress',
+                experience: `
+            <article class="pl-4 border-l-2 border-sky-500">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-1.5">
+                    <h3 class="text-base font-bold">Website Thương mại điện tử bán giày</h3>
+                    <span class="text-xs font-semibold text-sky-500 shrink-0">5 thành viên</span>
+                </div>
+                <a href="https://motionlab.page.gd/tmdt-wordpress/" target="_blank"
+                    class="inline-flex items-center gap-2 text-sm text-foreground hover:text-sky-500 hover:underline transition-colors mb-3">
+                    <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                    <span>motionlab.page.gd/tmdt-wordpress</span>
+                </a>
+                <div class="space-y-1.5 text-sm leading-relaxed">
+                    <h4 class="font-semibold">Vai trò trong nhóm:</h4>
+                    <p><span class="font-medium">Giao diện:</span> Thiết kế header bar, trang cửa hàng và trang chi tiết sản phẩm.</p>
+                    <p><span class="font-medium">Tìm kiếm:</span> Thêm giao diện gợi ý và lịch sử xem sản phẩm trên thanh tìm kiếm.</p>
+                    <p><span class="font-medium">Tương tác:</span> Nhúng chức năng live chat hỗ trợ tư vấn trực tuyến.</p>
+                </div>
+            </article>
+        `,
+                pdfExperience: `
+            <article style="padding-left: 14px; border-left: 2px solid #0ea5e9;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 4px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin: 0;">Website Thương mại điện tử bán giày</h3>
+                    <span style="font-size: 11px; font-weight: 600; color: #0ea5e9;">5 thành viên</span>
+                </div>
+                <div style="font-size: 12px; color: #0ea5e9; margin-bottom: 10px;">motionlab.page.gd/tmdt-wordpress</div>
+                <div style="font-size: 12px; line-height: 1.6; text-align: left; display: flex; flex-direction: column; gap: 6px;">
+                    <h4 style="font-weight: 600; margin: 0;">Vai trò trong nhóm:</h4>
+                    <p style="margin: 0;"><strong>Giao diện:</strong> Thiết kế header bar, trang cửa hàng và trang chi tiết sản phẩm.</p>
+                    <p style="margin: 0;"><strong>Tìm kiếm:</strong> Thêm giao diện gợi ý và lịch sử xem sản phẩm trên thanh tìm kiếm.</p>
+                    <p style="margin: 0;"><strong>Tương tác:</strong> Nhúng chức năng live chat hỗ trợ tư vấn trực tuyến.</p>
+                </div>
+            </article>
+        `,
+                gallery: [
+                    'wp/wp-gallery-1.png',
+                    'wp/wp-gallery-2.png',
+                    'wp/wp-gallery-3.png'
+                ]
+            }
+        };
+
+        const dropdownWrapper = document.getElementById('testing-dropdown');
+        const dropdownBtn = document.getElementById('testing-dropdown-btn');
+        const dropdownMenu = document.getElementById('testing-dropdown-menu');
+        const dropdownChevron = document.getElementById('testing-chevron');
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const dropdownItems = document.querySelectorAll('.dropdown-item');
+        const mobileNavWrapper = document.getElementById('mobile-nav');
+        const mobileNavBtn = document.getElementById('mobile-nav-btn');
+        const mobileNavTitle = document.getElementById('mobile-nav-title');
+        const mobileNavMenu = document.getElementById('mobile-nav-menu');
+        const mobileNavChevron = document.getElementById('mobile-nav-chevron');
+        const mobileRoleItems = document.querySelectorAll('.mobile-role-item');
+        const roleButtons = document.querySelectorAll('.role-btn');
+
+        const roleTitleEl = document.getElementById('cv-role-title');
+        const skillsEl = document.getElementById('cv-skills');
+        const experienceHeadingEl = document.getElementById('cv-experience-heading');
+        const experienceEl = document.getElementById('cv-experience');
+
+        // Phần tử Gallery & Modal
+        const gallerySectionEl = document.getElementById('cv-gallery-section');
+        const galleryCountEl = document.getElementById('gallery-count');
+        const galleryTrackEl = document.getElementById('cv-gallery-track');
+        const galleryPrevBtn = document.getElementById('gallery-prev-btn');
+        const galleryNextBtn = document.getElementById('gallery-next-btn');
+
+        const imageModalEl = document.getElementById('image-modal');
+        const modalImageEl = document.getElementById('modal-image');
+        const modalCounterEl = document.getElementById('modal-counter');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalPrevBtn = document.getElementById('modal-prev-btn');
+        const modalNextBtn = document.getElementById('modal-next-btn');
+
+        let currentGalleryImages = [];
+        let currentModalIndex = 0;
+
+        function openDropdown() {
+            dropdownMenu.classList.remove('hidden');
+            dropdownChevron.classList.add('rotate-180');
+            dropdownBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeDropdown() {
+            dropdownMenu.classList.add('hidden');
+            dropdownChevron.classList.remove('rotate-180');
+            dropdownBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        function openMobileNav() {
+            mobileNavMenu.classList.remove('hidden');
+            mobileNavChevron.classList.add('rotate-180');
+            mobileNavBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeMobileNav() {
+            mobileNavMenu.classList.add('hidden');
+            mobileNavChevron.classList.remove('rotate-180');
+            mobileNavBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        dropdownWrapper.addEventListener('mouseenter', openDropdown);
+        dropdownWrapper.addEventListener('mouseleave', closeDropdown);
+
+        dropdownBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.contains('hidden') ? openDropdown() : closeDropdown();
+        });
+
+        mobileNavBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobileNavMenu.classList.contains('hidden') ? openMobileNav() : closeMobileNav();
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!dropdownWrapper.contains(e.target)) closeDropdown();
+            if (!mobileNavWrapper.contains(e.target)) closeMobileNav();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !dropdownMenu.classList.contains('hidden')) {
+                closeDropdown();
+            }
+            if (e.key === 'Escape' && !mobileNavMenu.classList.contains('hidden')) {
+                closeMobileNav();
+            }
+        });
+
+        // Cập nhật trạng thái vô hiệu hóa cho nút cuộn trái/phải
+        function updateGalleryScrollButtons() {
+            if (currentGalleryImages.length <= 3) {
+                galleryPrevBtn.classList.add('hidden');
+                galleryNextBtn.classList.add('hidden');
+                return;
+            }
+            galleryPrevBtn.classList.remove('hidden');
+            galleryNextBtn.classList.remove('hidden');
+
+            const maxScrollLeft = galleryTrackEl.scrollWidth - galleryTrackEl.clientWidth;
+            galleryPrevBtn.disabled = galleryTrackEl.scrollLeft <= 2;
+            galleryNextBtn.disabled = galleryTrackEl.scrollLeft >= maxScrollLeft - 2;
+        }
+
+        // Render danh sách ảnh review
+        function renderGallery(images = []) {
+            currentGalleryImages = images;
+            galleryTrackEl.innerHTML = '';
+            galleryTrackEl.scrollLeft = 0;
+
+            if (!images || images.length === 0) {
+                gallerySectionEl.classList.add('hidden');
+                return;
+            }
+
+            gallerySectionEl.classList.remove('hidden');
+
+            const syncFit = () => {
+                galleryTrackEl.querySelectorAll('.gallery-item').forEach((item) => {
+                    const img = item.querySelector('img');
+                    if (!img || !img.naturalWidth || !img.naturalHeight) return;
+
+                    const { width: cw, height: ch } = item.getBoundingClientRect();
+                    if (!cw || !ch) return;
+
+                    const containerRatio = cw / ch;
+                    const imgRatio = img.naturalWidth / img.naturalHeight;
+
+                    if (imgRatio < containerRatio) {
+                        img.style.setProperty('--cover-scale', (containerRatio / imgRatio).toFixed(4));
+                        img.style.transformOrigin = 'top center';
+                    } else {
+                        img.style.setProperty('--cover-scale', (imgRatio / containerRatio).toFixed(4));
+                        img.style.transformOrigin = 'center center';
+                    }
+                });
+            };
+
+            if (!galleryTrackEl._fitObserver && typeof ResizeObserver !== 'undefined') {
+                galleryTrackEl._fitObserver = new ResizeObserver(syncFit);
+                galleryTrackEl._fitObserver.observe(galleryTrackEl);
+            }
+
+            galleryTrackEl.innerHTML = images
+                .map(
+                    (src, idx) => `
+                <button type="button" data-index="${idx}"
+                    class="gallery-item group w-[calc((100%-1.5rem)/3)] h-40 shrink-0 rounded border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 hover:bg-gray-100 dark:hover:bg-neutral-700 hover:border-sky-500 overflow-hidden transition-colors focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    <img src="${src}" alt="Ảnh dự án ${idx + 1}" loading="lazy" draggable="false" style="--cover-scale: 1"
+                        class="w-full h-full object-contain object-center block select-none scale-[var(--cover-scale)] group-hover:scale-100 transition-transform duration-300 ease-out" />
+                </button>
+            `
+                )
+                .join('');
+
+            galleryTrackEl.querySelectorAll('.gallery-item').forEach((item) => {
+                const img = item.querySelector('img');
+                if (img) {
+                    if (img.complete) {
+                        syncFit();
+                    } else {
+                        img.addEventListener('load', syncFit, { once: true });
+                    }
+                }
+
+                item.addEventListener('click', () => {
+                    openImageModal(Number(item.dataset.index));
+                });
+            });
+
+            requestAnimationFrame(() => {
+                updateGalleryScrollButtons();
+                syncFit();
+            });
+        }
+
+        function scrollGallery(direction) {
+            const firstItem = galleryTrackEl.querySelector('.gallery-item');
+            const step = firstItem ? firstItem.offsetWidth + 12 : galleryTrackEl.clientWidth;
+            galleryTrackEl.scrollBy({ left: direction * step, behavior: 'smooth' });
+        }
+
+        galleryPrevBtn.addEventListener('click', () => scrollGallery(-1));
+        galleryNextBtn.addEventListener('click', () => scrollGallery(1));
+        galleryTrackEl.addEventListener('scroll', updateGalleryScrollButtons);
+        window.addEventListener('resize', updateGalleryScrollButtons);
+
+        // Điều khiển Modal toàn màn hình
+        function updateModalView() {
+            if (!currentGalleryImages.length) return;
+            modalImageEl.src = currentGalleryImages[currentModalIndex];
+            modalCounterEl.textContent = `${currentModalIndex + 1} / ${currentGalleryImages.length}`;
+        }
+
+        function openImageModal(index) {
+            currentModalIndex = index;
+            updateModalView();
+            imageModalEl.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            imageModalEl.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function stepModal(delta) {
+            const total = currentGalleryImages.length;
+            if (!total) return;
+            currentModalIndex = (currentModalIndex + delta + total) % total;
+            updateModalView();
+        }
+
+        modalCloseBtn.addEventListener('click', closeImageModal);
+        modalPrevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            stepModal(-1);
+        });
+        modalNextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            stepModal(1);
+        });
+        imageModalEl.addEventListener('click', (e) => {
+            if (e.target === imageModalEl) closeImageModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (imageModalEl.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeImageModal();
+            if (e.key === 'ArrowLeft') stepModal(-1);
+            if (e.key === 'ArrowRight') stepModal(1);
+        });
+
+        function setNavTabActive(el, isActive) {
+            el.classList.toggle('text-sky-500', isActive);
+            el.classList.toggle('font-semibold', isActive);
+            el.classList.toggle('font-medium', !isActive);
+            el.classList.toggle('bg-gray-100/60', isActive);
+            el.classList.toggle('dark:bg-neutral-700/60', isActive);
+
+            const underline = el.querySelector('.nav-underline');
+            if (underline) {
+                underline.classList.toggle('scale-x-100', isActive);
+                underline.classList.toggle('scale-x-0', !isActive);
+            }
+        }
+
+        function setDropdownItemActive(el, isActive) {
+            el.setAttribute('aria-checked', String(isActive));
+            el.classList.toggle('bg-gray-100', isActive);
+            el.classList.toggle('dark:bg-neutral-700', isActive);
+
+            const iconBox = el.querySelector('.item-icon-box');
+            const title = el.querySelector('.item-title');
+            const check = el.querySelector('.item-check');
+
+            if (iconBox) {
+                iconBox.classList.toggle('text-sky-500', isActive);
+                iconBox.classList.toggle('border-sky-500/40', isActive);
+            }
+            if (title) {
+                title.classList.toggle('text-sky-500', isActive);
+                title.classList.toggle('font-semibold', isActive);
+                title.classList.toggle('font-medium', !isActive);
+            }
+            if (check) {
+                check.classList.toggle('opacity-100', isActive);
+                check.classList.toggle('opacity-0', !isActive);
+            }
+        }
+
+        function renderRole(roleKey) {
+            const data = cvContent[roleKey];
+            if (!data) return;
+
+            roleTitleEl.textContent = data.roleTitle;
+            skillsEl.innerHTML = data.skills;
+            experienceHeadingEl.textContent = data.experienceHeading;
+            experienceEl.innerHTML = data.experience;
+            renderGallery(data.gallery);
+
+            navTabs.forEach((btn) => {
+                setNavTabActive(btn, btn.dataset.role === roleKey);
+            });
+
+            dropdownItems.forEach((btn) => {
+                setDropdownItemActive(btn, btn.dataset.role === roleKey);
+            });
+
+            mobileRoleItems.forEach((btn) => {
+                setDropdownItemActive(btn, btn.dataset.role === roleKey);
+            });
+            const activeMobileItem = document.querySelector(`.mobile-role-item[data-role="${roleKey}"]`);
+            mobileNavTitle.textContent = activeMobileItem.querySelector('.item-title').textContent.trim();
+            setNavTabActive(mobileNavBtn, true);
+
+            const isTesting = roleKey === 'internship' || roleKey === 'agentic-test';
+            setNavTabActive(dropdownBtn, isTesting);
+
+            closeDropdown();
+            closeMobileNav();
+        }
+
+        roleButtons.forEach((btn) => {
+            btn.addEventListener('click', () => renderRole(btn.dataset.role));
+        });
+
+        // Tạo HTML cho 1 trang A4 có bộ khung cố định (không ảnh, không badge)
+        function buildPdfPageHtml(roleKey) {
+            const data = cvContent[roleKey];
+            const cleanSkills = data.skills
+                .replace(/class="[^"]*"/g, 'style="padding-left: 10px; border-left: 2px solid #e5e5e5; margin-bottom: 10px;"')
+                .replace(/<h3[^>]*>/g, '<h3 style="font-weight: 600; font-size: 12px; margin: 0 0 2px 0;">')
+                .replace(/<p[^>]*>/g, '<p style="font-size: 11.5px; line-height: 1.5; margin: 0;">');
+
+            return `
+                <section class="pdf-page">
+                    <!-- Header cố định -->
+                    <header style="padding-bottom: 16px; border-bottom: 1px solid #e5e5e5; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+                        <div>
+                            <h1 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: #171717;">HOÀNG MINH TRÍ</h1>
+                            <p style="font-size: 16px; font-weight: 500; color: #0ea5e9; margin: 4px 0 0 0;">${data.roleTitle}</p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 11.5px; color: #171717;">
+                            <span style="display: inline-flex; align-items: center; gap: 6px;">
+                                Năm sinh: 2004
+                            </span>
+                            <span style="display: inline-flex; align-items: center; gap: 6px;">
+                                SĐT: 0123 456 789
+                            </span>
+                            <span style="display: inline-flex; align-items: center; gap: 6px;">
+                                Email: emtridev352@gmail.com
+                            </span>
+                            <span style="display: inline-flex; align-items: center; gap: 6px;">
+                                Profile: github.com/mtrideveloper
+                            </span>
+                            <span style="display: inline-flex; align-items: center; gap: 6px;">
+                                Instagram: instagram.com/_mtri433
+                            </span>
+                        </div>
+                    </header>
+
+                    <!-- Thân 2 cột cố định -->
+                    <div style="display: grid; grid-template-columns: 32% 1fr; gap: 24px; padding-top: 20px; flex: 1;">
+                        <!-- Cột trái -->
+                        <aside style="border-right: 1px solid #e5e5e5; padding-right: 20px; display: flex; flex-direction: column; gap: 20px;">
+                            <section>
+                                <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0ea5e9; margin: 0 0 10px 0;">Công nghệ</h2>
+                                <div>${cleanSkills}</div>
+                            </section>
+
+                            <section style="padding-top: 16px; border-top: 1px solid #e5e5e5;">
+                                <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0ea5e9; margin: 0 0 8px 0;">Học vấn</h2>
+                                <div style="font-size: 11.5px; line-height: 1.5;">
+                                    <h3 style="font-weight: 700; font-size: 12px; margin: 0 0 3px 0;">Đại Học Kỹ Thuật – Công Nghệ Cần Thơ (CTUT)</h3>
+                                    <p style="margin: 0 0 2px 0;"><strong>Ngành:</strong> Kỹ Thuật Phần Mềm</p>
+                                    <p style="margin: 0;"><strong>Học lực:</strong> Giỏi</p>
+                                </div>
+                            </section>
+                        </aside>
+
+                        <!-- Cột phải -->
+                        <div>
+                            <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0ea5e9; margin: 0 0 12px 0;">${data.experienceHeading}</h2>
+                            ${data.pdfExperience}
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Cập nhật trạng thái thanh tiến trình loading trên nút Tải CV
+        function setDownloadProgress(isLoading, percent = 0) {
+            const downloadButtons = document.querySelectorAll('.download-cv-btn');
+            const progressFills = document.querySelectorAll('.download-cv-progress-fill');
+            const progressBars = document.querySelectorAll('.download-cv-progress-bar');
+            const icons = document.querySelectorAll('.download-cv-icon');
+            const spinners = document.querySelectorAll('.download-cv-spinner');
+
+            downloadButtons.forEach((btn) => {
+                btn.disabled = isLoading;
+                btn.setAttribute('aria-busy', String(isLoading));
+            });
+
+            progressFills.forEach((el) => {
+                el.style.width = isLoading ? `${percent}%` : '0%';
+            });
+
+            progressBars.forEach((el) => {
+                el.style.width = isLoading ? `${percent}%` : '0%';
+            });
+
+            icons.forEach((el) => el.classList.toggle('hidden', isLoading));
+            spinners.forEach((el) => el.classList.toggle('hidden', !isLoading));
+        }
+
+        // Xuất toàn bộ 5 vị trí thành 5 trang PDF A4
+        async function exportAllRolesToPdf() {
+            const roleOrder = ['web', 'internship', 'agentic-test', 'game', 'wordpress'];
+            const allPagesHtml = roleOrder.map((key) => buildPdfPageHtml(key)).join('');
+
+            // closeDropdown();
+            // closeMobileNav();
+
+            // Dự phòng nếu thư viện CDN chưa tải được
+            if (typeof window.html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+                const printFallbackEl = document.getElementById('pdf-print-fallback');
+                printFallbackEl.innerHTML = allPagesHtml;
+                window.print();
+                return;
+            }
+
+            setDownloadProgress(true, 10);
+
+            const stageEl = document.getElementById('pdf-render-stage');
+            stageEl.innerHTML = allPagesHtml;
+
+            try {
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+
+                const pageElements = stageEl.querySelectorAll('.pdf-page');
+                const totalPages = pageElements.length;
+
+                for (let i = 0; i < totalPages; i++) {
+                    setDownloadProgress(true, Math.round(15 + (i / totalPages) * 75));
+
+                    const canvas = await window.html2canvas(pageElements[i], {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#ffffff',
+                        width: 794,
+                        height: 1122
+                    });
+
+                    const imgData = canvas.toDataURL('image/png');
+                    if (i > 0) pdf.addPage('a4', 'portrait');
+                    pdf.addImage(imgData, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+                }
+
+                setDownloadProgress(true, 100);
+                pdf.save('CV-Hoang-Minh-Tri.pdf');
+            } catch (error) {
+                console.error('Lỗi khi tạo PDF:', error);
+                const printFallbackEl = document.getElementById('pdf-print-fallback');
+                printFallbackEl.innerHTML = allPagesHtml;
+                window.print();
+            } finally {
+                stageEl.innerHTML = '';
+                setTimeout(() => setDownloadProgress(false, 0), 300);
+            }
+        }
+
+        document.querySelectorAll('.download-cv-btn').forEach((btn) => {
+            btn.addEventListener('click', exportAllRolesToPdf);
+        });
+
+        renderRole('web');
+    </script>
+</body>
+
+</html>
