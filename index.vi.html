@@ -160,8 +160,8 @@
 
                 <span class="h-4 w-px bg-neutral-200 dark:bg-neutral-700 mx-2" aria-hidden="true"></span>
 
-                <!-- Tải CV (Desktop) -->
-                <button type="button" aria-label="Tải CV dạng PDF"
+                <!-- Tải PDF (Desktop) -->
+                <button type="button" aria-label="Tải PDF dạng PDF"
                     class="download-cv-btn relative overflow-hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 hover:bg-gray-100 dark:hover:bg-neutral-700 text-sky-500 font-medium transition-colors disabled:cursor-wait">
                     <span
                         class="download-cv-progress-fill pointer-events-none absolute inset-y-0 left-0 w-0 bg-sky-500/15 transition-[width] duration-300 ease-out"></span>
@@ -181,7 +181,7 @@
                         <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z">
                         </path>
                     </svg>
-                    <span class="relative z-10">Tải CV</span>
+                    <span class="relative z-10">Tải PDF</span>
                 </button>
             </div>
 
@@ -244,8 +244,8 @@
                             </svg>
                         </button>
                         <div class="border-t border-neutral-200 dark:border-neutral-700 my-1"></div>
-                        <!-- Tải CV (Mobile) -->
-                        <button type="button" role="menuitem" aria-label="Tải CV dạng PDF"
+                        <!-- Tải PDF (Mobile) -->
+                        <button type="button" role="menuitem" aria-label="Tải PDF dạng PDF"
                             class="download-cv-btn relative overflow-hidden w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-sky-500 font-medium hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors disabled:cursor-wait">
                             <span
                                 class="download-cv-progress-fill pointer-events-none absolute inset-y-0 left-0 w-0 bg-sky-500/15 transition-[width] duration-300 ease-out"></span>
@@ -265,7 +265,7 @@
                                 <path class="opacity-90" fill="currentColor"
                                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                             </svg>
-                            <span class="relative z-10 text-sm">Tải CV</span>
+                            <span class="relative z-10 text-sm">Tải PDF</span>
                         </button>
                     </div>
                 </div>
@@ -1270,7 +1270,7 @@
             `;
         }
 
-        // Cập nhật trạng thái thanh tiến trình loading trên nút Tải CV
+        // Cập nhật trạng thái thanh tiến trình loading trên nút Tải PDF
         function setDownloadProgress(isLoading, percent = 0) {
             const downloadButtons = document.querySelectorAll('.download-cv-btn');
             const progressFills = document.querySelectorAll('.download-cv-progress-fill');
